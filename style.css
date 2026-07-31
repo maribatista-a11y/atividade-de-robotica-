@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Unhas - Tendências</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Nail Art & Estilo</h1>
+    </header>
+
+    <div class="container">
+        <article class="post">
+            <h2>5 Tendências de Cores de Unhas para Arrasar</h2>
+            <p>Se você ama cuidar das unhas e testar novos designs, as tendências desta temporada estão incríveis! Os tons pastéis continuam em alta, mas o grande destaque vai para os acabamentos metalizados e as famosas "glazed donut nails". Qual é o seu estilo favorito?</p>
+            
+            <div class="interaction-area">
+                <button id="likeBtn" class="like-btn">
+                    ❤️ Curtir
+                </button>
+                <span class="like-count" id="likeCount">0 curtidas</span>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        const likeBtn = document.getElementById('likeBtn');
+        const likeCountLabel = document.getElementById('likeCount');
+
+        let totalLikes = 42; 
+        const jaCurtiu = localStorage.getItem('unhasPostCurtido') === 'true';
+
+        if (jaCurtiu) {
+            totalLikes += 1;
+            likeBtn.classList.add('liked');
+            likeBtn.innerHTML = '❤️ Curtido!';
+            likeBtn.disabled = true;
+        }
+        likeCountLabel.textContent = `${totalLikes} curtidas`;
+
+        likeBtn.addEventListener('click', () => {
+            if (localStorage.getItem('unhasPostCurtido') === 'true') return;
+
+            totalLikes++;
+            likeCountLabel.textContent = `${totalLikes} curtidas`;
+            localStorage.setItem('unhasPostCurtido', 'true');
+
+            likeBtn.classList.add('liked');
+            likeBtn.innerHTML = '❤️ Curtido!';
+            likeBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
